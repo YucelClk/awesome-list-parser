@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awesome-list-parser"
+version = "0.1.0"
+description = "Parse awesome-list Markdown files into JSON and enrich GitHub repositories via REST API."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mistune>=3.0",
+    "beautifulsoup4>=4.12",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+awesome-list-parser = "awesome_list_parser:main"
+github-enricher = "github_enricher:main"
+
+[tool.setuptools]
+py-modules = ["awesome_list_parser", "github_enricher"]
