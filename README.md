@@ -67,6 +67,8 @@ Run Stage 2 on existing Stage 1 JSON files in `outputs/`:
 python github_enricher.py -i outputs/vinta-awesome-python-README.json --no-contributors
 ```
 
+Both CLIs show `tqdm` progress bars by default (per file and per GitHub repo during Stage 2). Pass `--no-progress` to either script to suppress progress bars in logs or CI.
+
 ## Output JSON shape
 
 ```json

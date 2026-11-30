@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 
 import mistune
 from bs4 import BeautifulSoup
+from tqdm import tqdm
 
 # GitHub top-level routes that look like <owner>/<something> but are not repositories.
 RESERVED_GITHUB_OWNERS = {
@@ -55,6 +56,9 @@ RESERVED_GITHUB_OWNERS = {
 TOC_SECTION_NAMES = {"contents", "table of contents", "categories"}
 
 SOURCE_LINK_LABELS = {"source code", "source", "repo", "repository", "github"}
+
+# Fixed bar width keeps both the bar and stats stationary when postfix length changes.
+PROGRESS_BAR_FORMAT = "{l_bar}{bar:30}{r_bar}"
 
 
 def _clean_text(text: str) -> str:
@@ -472,6 +476,7 @@ def run_stage1(
     include_contributors: bool = True,
     cache_file: Path = Path(".cache/github_cache.json"),
     cache_ttl: int = 86400,
+    show_progress: bool = False,
 ) -> None:
     outputs_dir.mkdir(parents=True, exist_ok=True)
     sample_files = sorted(samples_dir.glob("*.md"))
@@ -488,22 +493,38 @@ def run_stage1(
             include_contributors=include_contributors,
         )
 
+    file_bar = tqdm(
+        sample_files,
+        desc="Parsing samples",
+        unit="file",
+        bar_format=PROGRESS_BAR_FORMAT,
+        disable=not show_progress,
+        leave=False,
+    )
+
     try:
-        for sample_path in sample_files:
+        for sample_path in file_bar:
+            file_bar.set_postfix_str(sample_path.name, refresh=False)
             md_text = sample_path.read_text(encoding="utf-8")
             parsed = parse_awesome_markdown(md_text)
             if enricher is not None:
-                enricher.enrich_awesome_data(parsed, limit=limit)
+                enricher.enrich_awesome_data(
+                    parsed,
+                    limit=limit,
+                    show_progress=show_progress,
+                    progress_desc=f"Enriching {sample_path.name}",
+                )
 
             out_path = outputs_dir / f"{sample_path.stem}.json"
             out_path.write_text(json.dumps(parsed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
             sec_count, item_count, gh_count = _count_stats(parsed["sections"])
-            print(
+            tqdm.write(
                 f"{sample_path.name} -> {out_path.name} | "
                 f"title={parsed['title']!r} | sections={sec_count}, items={item_count}, github={gh_count}"
             )
     finally:
+        file_bar.close()
         if enricher is not None:
             enricher.close()
 
@@ -516,6 +537,7 @@ def _build_cli_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-contributors", action="store_true", help="Skip contributors_count fetch in Stage 2.")
     parser.add_argument("--cache-file", type=Path, default=Path(".cache/github_cache.json"), help="Stage 2 cache file.")
     parser.add_argument("--cache-ttl", type=int, default=86400, help="Stage 2 cache TTL in seconds.")
+    parser.add_argument("--no-progress", action="store_true", help="Disable progress bars.")
     return parser
 
 
@@ -532,6 +554,7 @@ def main(argv: list[str] | None = None) -> int:
         include_contributors=not args.no_contributors,
         cache_file=args.cache_file,
         cache_ttl=args.cache_ttl,
+        show_progress=not args.no_progress,
     )
     return 0
 

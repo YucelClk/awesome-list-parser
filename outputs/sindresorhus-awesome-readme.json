@@ -13,7 +13,15 @@
           "description": "Async non-blocking event-driven JavaScript runtime built on Chrome's V8 JavaScript engine.",
           "github": {
             "owner": "sindresorhus",
-            "repo": "awesome-nodejs"
+            "repo": "awesome-nodejs",
+            "status": "ok",
+            "stars": 67678,
+            "forks": 6238,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-09-02T02:11:34Z"
           },
           "sub_items": [
             {
@@ -22,7 +30,15 @@
               "description": "Writing cross-platform code on Node.js.",
               "github": {
                 "owner": "bcoe",
-                "repo": "awesome-cross-platform-nodejs"
+                "repo": "awesome-cross-platform-nodejs",
+                "status": "ok",
+                "stars": 1214,
+                "forks": 81,
+                "contributors_count": null,
+                "license": "CC-BY-SA-4.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-09-18T15:05:07Z"
               },
               "sub_items": []
             }
@@ -34,7 +50,15 @@
           "description": "",
           "github": {
             "owner": "dypsilon",
-            "repo": "frontend-dev-bookmarks"
+            "repo": "frontend-dev-bookmarks",
+            "status": "ok",
+            "stars": 47949,
+            "forks": 5142,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2024-05-21T10:56:58Z"
           },
           "sub_items": []
         },
@@ -44,7 +68,15 @@
           "description": "Mobile operating system for Apple phones and tablets.",
           "github": {
             "owner": "vsouza",
-            "repo": "awesome-ios"
+            "repo": "awesome-ios",
+            "status": "ok",
+            "stars": 54161,
+            "forks": 7023,
+            "contributors_count": null,
+            "license": "MIT",
+            "language": "Swift",
+            "archived": false,
+            "last_pushed_at": "2026-08-27T19:34:29Z"
           },
           "sub_items": []
         },
@@ -54,7 +86,15 @@
           "description": "Mobile operating system developed by Google.",
           "github": {
             "owner": "JStumpp",
-            "repo": "awesome-android"
+            "repo": "awesome-android",
+            "status": "ok",
+            "stars": 12498,
+            "forks": 1806,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-22T07:31:31Z"
           },
           "sub_items": []
         },
@@ -64,7 +104,15 @@
           "description": "",
           "github": {
             "owner": "weblancaster",
-            "repo": "awesome-IoT-hybrid"
+            "repo": "awesome-IoT-hybrid",
+            "status": "ok",
+            "stars": 618,
+            "forks": 78,
+            "contributors_count": null,
+            "license": "MIT",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2021-09-01T02:31:16Z"
           },
           "sub_items": []
         },
@@ -74,7 +122,15 @@
           "description": "Cross-platform native desktop apps using JavaScript/HTML/CSS.",
           "github": {
             "owner": "sindresorhus",
-            "repo": "awesome-electron"
+            "repo": "awesome-electron",
+            "status": "ok",
+            "stars": 27380,
+            "forks": 2069,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-05-03T11:29:47Z"
           },
           "sub_items": []
         },
@@ -84,7 +140,15 @@
           "description": "JavaScript API for hybrid apps.",
           "github": {
             "owner": "busterc",
-            "repo": "awesome-cordova"
+            "repo": "awesome-cordova",
+            "status": "ok",
+            "stars": 309,
+            "forks": 40,
+            "contributors_count": null,
+            "license": null,
+            "language": "Ruby",
+            "archived": false,
+            "last_pushed_at": "2019-10-25T21:18:18Z"
           },
           "sub_items": []
         },
@@ -94,7 +158,15 @@
           "description": "JavaScript framework for writing natively rendering mobile apps for iOS and Android.",
           "github": {
             "owner": "jondot",
-            "repo": "awesome-react-native"
+            "repo": "awesome-react-native",
+            "status": "ok",
+            "stars": 35719,
+            "forks": 4067,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-08-26T14:11:18Z"
           },
           "sub_items": []
         },
@@ -110,7 +182,15 @@
               "description": "",
               "github": {
                 "owner": "Friz-zy",
-                "repo": "awesome-linux-containers"
+                "repo": "awesome-linux-containers",
+                "status": "ok",
+                "stars": 2114,
+                "forks": 181,
+                "contributors_count": null,
+                "license": "Apache-2.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2024-04-09T19:01:27Z"
               },
               "sub_items": []
             },
@@ -119,8 +199,16 @@
               "url": "https://github.com/zoidbergwill/awesome-ebpf#readme",
               "description": "Virtual machine that allows you to write more efficient and powerful tracing and monitoring for Linux systems.",
               "github": {
-                "owner": "zoidbergwill",
-                "repo": "awesome-ebpf"
+                "owner": "qmonnet",
+                "repo": "awesome-ebpf",
+                "status": "moved",
+                "stars": 5208,
+                "forks": 457,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-11-11T13:40:22Z"
               },
               "sub_items": []
             },
@@ -130,7 +218,15 @@
               "description": "Linux distributions and projects based on Arch Linux.",
               "github": {
                 "owner": "PandaFoss",
-                "repo": "Awesome-Arch"
+                "repo": "Awesome-Arch",
+                "status": "ok",
+                "stars": 602,
+                "forks": 30,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": "HTML",
+                "archived": false,
+                "last_pushed_at": "2026-07-11T04:57:29Z"
               },
               "sub_items": []
             },
@@ -140,7 +236,15 @@
               "description": "Package apps in a single file that works on various mainstream Linux distributions.",
               "github": {
                 "owner": "AppImageCommunity",
-                "repo": "awesome-appimage"
+                "repo": "awesome-appimage",
+                "status": "ok",
+                "stars": 620,
+                "forks": 47,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-11-16T18:44:42Z"
               },
               "sub_items": []
             },
@@ -150,7 +254,15 @@
               "description": "Opinionated Arch Linux and Hyprland desktop environment from the creator of Ruby on Rails.",
               "github": {
                 "owner": "aorumbayev",
-                "repo": "awesome-omarchy"
+                "repo": "awesome-omarchy",
+                "status": "ok",
+                "stars": 745,
+                "forks": 88,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": "HTML",
+                "archived": false,
+                "last_pushed_at": "2026-11-16T19:58:47Z"
               },
               "sub_items": []
             }
@@ -168,7 +280,15 @@
               "description": "",
               "github": {
                 "owner": "agarrharr",
-                "repo": "awesome-macos-screensavers"
+                "repo": "awesome-macos-screensavers",
+                "status": "ok",
+                "stars": 4434,
+                "forks": 169,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": true,
+                "last_pushed_at": "2025-10-27T22:06:19Z"
               },
               "sub_items": []
             },
@@ -178,7 +298,15 @@
               "description": "",
               "github": {
                 "owner": "jaywcjlove",
-                "repo": "awesome-mac"
+                "repo": "awesome-mac",
+                "status": "ok",
+                "stars": 119916,
+                "forks": 10797,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": "Swift",
+                "archived": false,
+                "last_pushed_at": "2026-11-30T08:30:31Z"
               },
               "sub_items": []
             },
@@ -188,7 +316,15 @@
               "description": "",
               "github": {
                 "owner": "serhii-londar",
-                "repo": "open-source-mac-os-apps"
+                "repo": "open-source-mac-os-apps",
+                "status": "ok",
+                "stars": 51624,
+                "forks": 3541,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": "JavaScript",
+                "archived": false,
+                "last_pushed_at": "2026-11-30T18:56:20Z"
               },
               "sub_items": []
             }
@@ -200,7 +336,15 @@
           "description": "Operating system for the Apple Watch.",
           "github": {
             "owner": "yenchenlin",
-            "repo": "awesome-watchos"
+            "repo": "awesome-watchos",
+            "status": "ok",
+            "stars": 507,
+            "forks": 41,
+            "contributors_count": null,
+            "license": null,
+            "language": "Ruby",
+            "archived": false,
+            "last_pushed_at": "2018-07-05T22:52:02Z"
           },
           "sub_items": []
         },
@@ -210,7 +354,15 @@
           "description": "",
           "github": {
             "owner": "deephacks",
-            "repo": "awesome-jvm"
+            "repo": "awesome-jvm",
+            "status": "ok",
+            "stars": 2175,
+            "forks": 224,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2022-08-30T06:38:00Z"
           },
           "sub_items": []
         },
@@ -220,7 +372,15 @@
           "description": "",
           "github": {
             "owner": "mailtoharshit",
-            "repo": "awesome-salesforce"
+            "repo": "awesome-salesforce",
+            "status": "ok",
+            "stars": 810,
+            "forks": 209,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2023-07-20T13:55:57Z"
           },
           "sub_items": []
         },
@@ -230,7 +390,15 @@
           "description": "",
           "github": {
             "owner": "donnemartin",
-            "repo": "awesome-aws"
+            "repo": "awesome-aws",
+            "status": "ok",
+            "stars": 14199,
+            "forks": 1913,
+            "contributors_count": null,
+            "license": "NOASSERTION",
+            "language": "Python",
+            "archived": false,
+            "last_pushed_at": "2024-03-12T09:29:54Z"
           },
           "sub_items": []
         },
@@ -239,8 +407,16 @@
           "url": "https://github.com/0pandadev/awesome-windows#readme",
           "description": "Consumer desktop operating system.",
           "github": {
-            "owner": "0pandadev",
-            "repo": "awesome-windows"
+            "owner": "0PandaDEV",
+            "repo": "awesome-windows",
+            "status": "ok",
+            "stars": 3232,
+            "forks": 336,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-30T07:13:58Z"
           },
           "sub_items": [
             {
@@ -249,7 +425,15 @@
               "description": "Community plugins for the Windows quick launcher.",
               "github": {
                 "owner": "hlaueriksson",
-                "repo": "awesome-powertoys-run-plugins"
+                "repo": "awesome-powertoys-run-plugins",
+                "status": "ok",
+                "stars": 622,
+                "forks": 27,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2025-09-08T21:25:03Z"
               },
               "sub_items": []
             }
@@ -261,7 +445,15 @@
           "description": "P2P hypermedia protocol.",
           "github": {
             "owner": "ipfs",
-            "repo": "awesome-ipfs"
+            "repo": "awesome-ipfs",
+            "status": "ok",
+            "stars": 4634,
+            "forks": 544,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": "JavaScript",
+            "archived": false,
+            "last_pushed_at": "2025-11-13T12:41:43Z"
           },
           "sub_items": []
         },
@@ -271,7 +463,15 @@
           "description": "Mobile development tools.",
           "github": {
             "owner": "fuse-compound",
-            "repo": "awesome-fuse"
+            "repo": "awesome-fuse",
+            "status": "ok",
+            "stars": 362,
+            "forks": 51,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2019-02-25T19:19:14Z"
           },
           "sub_items": []
         },
@@ -281,7 +481,15 @@
           "description": "Cloud platform as a service.",
           "github": {
             "owner": "ianstormtaylor",
-            "repo": "awesome-heroku"
+            "repo": "awesome-heroku",
+            "status": "ok",
+            "stars": 320,
+            "forks": 35,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2021-07-06T18:57:23Z"
           },
           "sub_items": []
         },
@@ -291,7 +499,15 @@
           "description": "Credit card-sized computer aimed at teaching kids programming, but capable of a lot more.",
           "github": {
             "owner": "thibmaek",
-            "repo": "awesome-raspberry-pi"
+            "repo": "awesome-raspberry-pi",
+            "status": "ok",
+            "stars": 17198,
+            "forks": 1162,
+            "contributors_count": null,
+            "license": "NOASSERTION",
+            "language": "Shell",
+            "archived": false,
+            "last_pushed_at": "2026-11-11T17:12:03Z"
           },
           "sub_items": []
         },
@@ -301,7 +517,15 @@
           "description": "Cross-browser extension system.",
           "github": {
             "owner": "fregante",
-            "repo": "Awesome-WebExtensions"
+            "repo": "Awesome-WebExtensions",
+            "status": "ok",
+            "stars": 1524,
+            "forks": 101,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-09-16T16:39:59Z"
           },
           "sub_items": []
         },
@@ -311,7 +535,15 @@
           "description": "Create apps for different TV platforms.",
           "github": {
             "owner": "vitalets",
-            "repo": "awesome-smart-tv"
+            "repo": "awesome-smart-tv",
+            "status": "ok",
+            "stars": 1486,
+            "forks": 118,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-09T17:44:35Z"
           },
           "sub_items": []
         },
@@ -321,7 +553,15 @@
           "description": "Simple and distraction-free desktop environment for Linux.",
           "github": {
             "owner": "Kazhnuz",
-            "repo": "awesome-gnome"
+            "repo": "awesome-gnome",
+            "status": "ok",
+            "stars": 1645,
+            "forks": 73,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2025-12-27T16:49:32Z"
           },
           "sub_items": []
         },
@@ -331,7 +571,15 @@
           "description": "A free software community dedicated to creating an open and user-friendly computing experience.",
           "github": {
             "owner": "francoism90",
-            "repo": "awesome-kde"
+            "repo": "awesome-kde",
+            "status": "ok",
+            "stars": 894,
+            "forks": 34,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-22T07:15:17Z"
           },
           "sub_items": []
         },
@@ -341,7 +589,15 @@
           "description": "",
           "github": {
             "owner": "quozd",
-            "repo": "awesome-dotnet"
+            "repo": "awesome-dotnet",
+            "status": "ok",
+            "stars": 21745,
+            "forks": 2996,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-03-26T05:16:53Z"
           },
           "sub_items": [
             {
@@ -350,7 +606,15 @@
               "description": "",
               "github": {
                 "owner": "thangchung",
-                "repo": "awesome-dotnet-core"
+                "repo": "awesome-dotnet-core",
+                "status": "ok",
+                "stars": 21471,
+                "forks": 2946,
+                "contributors_count": null,
+                "license": null,
+                "language": "C#",
+                "archived": false,
+                "last_pushed_at": "2026-02-27T03:26:22Z"
               },
               "sub_items": []
             },
@@ -360,7 +624,15 @@
               "description": "Open-source compilers and code analysis APIs for C# and VB.NET languages.",
               "github": {
                 "owner": "ironcev",
-                "repo": "awesome-roslyn"
+                "repo": "awesome-roslyn",
+                "status": "ok",
+                "stars": 734,
+                "forks": 62,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2024-01-16T06:01:24Z"
               },
               "sub_items": []
             }
@@ -372,7 +644,15 @@
           "description": "Cloud computing platform designed for developers.",
           "github": {
             "owner": "jonleibowitz",
-            "repo": "awesome-digitalocean"
+            "repo": "awesome-digitalocean",
+            "status": "ok",
+            "stars": 384,
+            "forks": 27,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2021-04-30T21:49:21Z"
           },
           "sub_items": []
         },
@@ -382,7 +662,15 @@
           "description": "Google's mobile SDK for building native iOS and Android apps from a single codebase written in Dart.",
           "github": {
             "owner": "Solido",
-            "repo": "awesome-flutter"
+            "repo": "awesome-flutter",
+            "status": "ok",
+            "stars": 62081,
+            "forks": 6950,
+            "contributors_count": null,
+            "license": null,
+            "language": "Dart",
+            "archived": false,
+            "last_pushed_at": "2026-09-03T04:34:54Z"
           },
           "sub_items": []
         },
@@ -392,7 +680,15 @@
           "description": "Open source home automation that puts local control and privacy first.",
           "github": {
             "owner": "frenck",
-            "repo": "awesome-home-assistant"
+            "repo": "awesome-home-assistant",
+            "status": "ok",
+            "stars": 8729,
+            "forks": 448,
+            "contributors_count": null,
+            "license": "CC-BY-4.0",
+            "language": "Python",
+            "archived": false,
+            "last_pushed_at": "2026-11-30T09:51:53Z"
           },
           "sub_items": []
         },
@@ -402,7 +698,15 @@
           "description": "Cloud platform for developers and companies.",
           "github": {
             "owner": "victorshinya",
-            "repo": "awesome-ibmcloud"
+            "repo": "awesome-ibmcloud",
+            "status": "ok",
+            "stars": 110,
+            "forks": 11,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": "HTML",
+            "archived": false,
+            "last_pushed_at": "2021-07-05T07:57:27Z"
           },
           "sub_items": []
         },
@@ -412,7 +716,15 @@
           "description": "App development platform built on Google Cloud.",
           "github": {
             "owner": "jthegedus",
-            "repo": "awesome-firebase"
+            "repo": "awesome-firebase",
+            "status": "ok",
+            "stars": 796,
+            "forks": 77,
+            "contributors_count": null,
+            "license": "NOASSERTION",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2024-04-06T15:36:29Z"
           },
           "sub_items": []
         },
@@ -422,7 +734,15 @@
           "description": "Visualize and store data from any device.",
           "github": {
             "owner": "adafruit",
-            "repo": "awesome-adafruitio"
+            "repo": "awesome-adafruitio",
+            "status": "ok",
+            "stars": 97,
+            "forks": 9,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2022-02-20T16:40:56Z"
           },
           "sub_items": []
         },
@@ -432,7 +752,15 @@
           "description": "CDN, DNS, DDoS protection, and security for your site.",
           "github": {
             "owner": "irazasyed",
-            "repo": "awesome-cloudflare"
+            "repo": "awesome-cloudflare",
+            "status": "ok",
+            "stars": 1292,
+            "forks": 145,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-01-29T17:40:03Z"
           },
           "sub_items": []
         },
@@ -442,7 +770,15 @@
           "description": "Developer platform for Google Assistant.",
           "github": {
             "owner": "ravirupareliya",
-            "repo": "awesome-actions-on-google"
+            "repo": "awesome-actions-on-google",
+            "status": "ok",
+            "stars": 115,
+            "forks": 18,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2020-10-31T16:47:09Z"
           },
           "sub_items": []
         },
@@ -452,7 +788,15 @@
           "description": "Low-cost microcontrollers with WiFi and broad IoT applications.",
           "github": {
             "owner": "agucova",
-            "repo": "awesome-esp"
+            "repo": "awesome-esp",
+            "status": "ok",
+            "stars": 2839,
+            "forks": 197,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-05-09T14:45:25Z"
           },
           "sub_items": []
         },
@@ -462,7 +806,15 @@
           "description": "A secure runtime for JavaScript and TypeScript that uses V8 and is built in Rust.",
           "github": {
             "owner": "denolib",
-            "repo": "awesome-deno"
+            "repo": "awesome-deno",
+            "status": "ok",
+            "stars": 4417,
+            "forks": 270,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-27T14:33:56Z"
           },
           "sub_items": []
         },
@@ -472,7 +824,15 @@
           "description": "Operating system for x86-based personal computers that was popular during the 1980s and early 1990s.",
           "github": {
             "owner": "balintkissdev",
-            "repo": "awesome-dos"
+            "repo": "awesome-dos",
+            "status": "ok",
+            "stars": 649,
+            "forks": 39,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-09-20T15:45:54Z"
           },
           "sub_items": []
         },
@@ -482,7 +842,15 @@
           "description": "Package manager for Linux and other Unix systems that makes package management reliable and reproducible.",
           "github": {
             "owner": "nix-community",
-            "repo": "awesome-nix"
+            "repo": "awesome-nix",
+            "status": "ok",
+            "stars": 5565,
+            "forks": 206,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-24T00:32:34Z"
           },
           "sub_items": []
         },
@@ -492,7 +860,15 @@
           "description": "Linking together different IT systems (components) to functionally cooperate as a whole.",
           "github": {
             "owner": "stn1slv",
-            "repo": "awesome-integration"
+            "repo": "awesome-integration",
+            "status": "ok",
+            "stars": 573,
+            "forks": 96,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": "Markdown",
+            "archived": false,
+            "last_pushed_at": "2026-11-26T07:33:40Z"
           },
           "sub_items": []
         },
@@ -502,7 +878,15 @@
           "description": "A programming tool for wiring together hardware devices, APIs, and online services.",
           "github": {
             "owner": "naimo84",
-            "repo": "awesome-nodered"
+            "repo": "awesome-nodered",
+            "status": "ok",
+            "stars": 555,
+            "forks": 34,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2023-02-23T06:12:18Z"
           },
           "sub_items": []
         },
@@ -512,7 +896,15 @@
           "description": "Allowing business professionals to address their needs on their own with little to no coding skills.",
           "github": {
             "owner": "zenitysec",
-            "repo": "awesome-low-code"
+            "repo": "awesome-low-code",
+            "status": "ok",
+            "stars": 461,
+            "forks": 61,
+            "contributors_count": null,
+            "license": "CC-BY-SA-4.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-04-05T09:39:58Z"
           },
           "sub_items": []
         },
@@ -522,7 +914,15 @@
           "description": "Cross-platform open source runtime for building Web Native apps.",
           "github": {
             "owner": "riderx",
-            "repo": "awesome-capacitor"
+            "repo": "awesome-capacitor",
+            "status": "ok",
+            "stars": 641,
+            "forks": 69,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": "HTML",
+            "archived": false,
+            "last_pushed_at": "2026-10-30T12:58:17Z"
           },
           "sub_items": []
         },
@@ -532,7 +932,15 @@
           "description": "Mapping and location analysis platform for developers.",
           "github": {
             "owner": "Esri",
-            "repo": "awesome-arcgis-developer"
+            "repo": "awesome-arcgis-developers",
+            "status": "moved",
+            "stars": 340,
+            "forks": 36,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-04-14T09:15:02Z"
           },
           "sub_items": []
         },
@@ -542,7 +950,15 @@
           "description": "Low-power wireless communication protocol ideal for IoT, wearables, and other battery-powered applications.",
           "github": {
             "owner": "dotintent",
-            "repo": "awesome-ble"
+            "repo": "awesome-ble",
+            "status": "ok",
+            "stars": 156,
+            "forks": 13,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-09-11T06:25:23Z"
           },
           "sub_items": []
         },
@@ -552,7 +968,15 @@
           "description": "Open-source .NET UI platform for building cross-platform apps.",
           "github": {
             "owner": "MartinZikmund",
-            "repo": "awesome-uno-platform"
+            "repo": "awesome-uno-platform",
+            "status": "ok",
+            "stars": 81,
+            "forks": 15,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-20T16:51:59Z"
           },
           "sub_items": []
         },
@@ -562,7 +986,15 @@
           "description": "An open-source framework for building AI-powered apps and features.",
           "github": {
             "owner": "xavidop",
-            "repo": "awesome-firebase-genkit"
+            "repo": "awesome-genkit",
+            "status": "moved",
+            "stars": 133,
+            "forks": 19,
+            "contributors_count": null,
+            "license": "NOASSERTION",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-07-20T16:43:18Z"
           },
           "sub_items": []
         },
@@ -572,7 +1004,15 @@
           "description": "Open-source platform for building Internal Developer Portals that unify tools and workflows.",
           "github": {
             "owner": "shano",
-            "repo": "awesome-backstage"
+            "repo": "awesome-backstage",
+            "status": "ok",
+            "stars": 100,
+            "forks": 15,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-10-27T19:53:33Z"
           },
           "sub_items": []
         }
@@ -590,7 +1030,15 @@
           "description": "",
           "github": {
             "owner": "sorrycc",
-            "repo": "awesome-javascript"
+            "repo": "awesome-javascript",
+            "status": "ok",
+            "stars": 35033,
+            "forks": 4616,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-26T22:27:20Z"
           },
           "sub_items": [
             {
@@ -599,7 +1047,15 @@
               "description": "",
               "github": {
                 "owner": "wbinnssmith",
-                "repo": "awesome-promises"
+                "repo": "awesome-promises",
+                "status": "ok",
+                "stars": 1788,
+                "forks": 122,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2023-12-15T08:38:32Z"
               },
               "sub_items": []
             },
@@ -609,7 +1065,15 @@
               "description": "Style guide and linter.",
               "github": {
                 "owner": "standard",
-                "repo": "awesome-standard"
+                "repo": "awesome-standard",
+                "status": "ok",
+                "stars": 408,
+                "forks": 35,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2023-09-16T07:25:25Z"
               },
               "sub_items": []
             },
@@ -619,7 +1083,15 @@
               "description": "",
               "github": {
                 "owner": "bolshchikov",
-                "repo": "js-must-watch"
+                "repo": "js-must-watch",
+                "status": "ok",
+                "stars": 13659,
+                "forks": 868,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2022-01-20T09:29:27Z"
               },
               "sub_items": []
             },
@@ -629,7 +1101,15 @@
               "description": "",
               "github": {
                 "owner": "loverajoel",
-                "repo": "jstips"
+                "repo": "jstips",
+                "status": "ok",
+                "stars": 12402,
+                "forks": 775,
+                "contributors_count": null,
+                "license": "GPL-3.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2025-04-26T14:48:52Z"
               },
               "sub_items": []
             },
@@ -639,7 +1119,15 @@
               "description": "",
               "github": {
                 "owner": "Kikobeats",
-                "repo": "awesome-network-js"
+                "repo": "awesome-network-js",
+                "status": "ok",
+                "stars": 585,
+                "forks": 24,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-10-18T09:26:41Z"
               },
               "sub_items": []
             },
@@ -649,7 +1137,15 @@
               "description": "",
               "github": {
                 "owner": "parro-it",
-                "repo": "awesome-micro-npm-packages"
+                "repo": "awesome-micro-npm-packages",
+                "status": "ok",
+                "stars": 4622,
+                "forks": 447,
+                "contributors_count": null,
+                "license": "MIT",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2023-12-18T13:25:02Z"
               },
               "sub_items": []
             },
@@ -659,7 +1155,15 @@
               "description": "Impossible sounding projects that exist.",
               "github": {
                 "owner": "feross",
-                "repo": "awesome-mad-science"
+                "repo": "awesome-mad-science",
+                "status": "ok",
+                "stars": 1227,
+                "forks": 63,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2022-05-01T18:54:21Z"
               },
               "sub_items": []
             },
@@ -668,8 +1172,16 @@
               "url": "https://github.com/maxogden/maintenance-modules#readme",
               "description": "For npm packages.",
               "github": {
-                "owner": "maxogden",
-                "repo": "maintenance-modules"
+                "owner": "max-mapper",
+                "repo": "maintenance-modules",
+                "status": "moved",
+                "stars": 360,
+                "forks": 16,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2016-05-19T16:35:25Z"
               },
               "sub_items": []
             },
@@ -679,7 +1191,15 @@
               "description": "Package manager.",
               "github": {
                 "owner": "sindresorhus",
-                "repo": "awesome-npm"
+                "repo": "awesome-npm",
+                "status": "ok",
+                "stars": 4762,
+                "forks": 277,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-04-20T12:11:28Z"
               },
               "sub_items": []
             },
@@ -689,7 +1209,15 @@
               "description": "Test runner.",
               "github": {
                 "owner": "avajs",
-                "repo": "awesome-ava"
+                "repo": "awesome-ava",
+                "status": "ok",
+                "stars": 358,
+                "forks": 32,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2022-09-12T08:49:21Z"
               },
               "sub_items": []
             },
@@ -699,7 +1227,15 @@
               "description": "Linter.",
               "github": {
                 "owner": "dustinspecker",
-                "repo": "awesome-eslint"
+                "repo": "awesome-eslint",
+                "status": "ok",
+                "stars": 4777,
+                "forks": 268,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-10-24T02:24:29Z"
               },
               "sub_items": []
             },
@@ -709,7 +1245,15 @@
               "description": "",
               "github": {
                 "owner": "stoeffel",
-                "repo": "awesome-fp-js"
+                "repo": "awesome-fp-js",
+                "status": "ok",
+                "stars": 6033,
+                "forks": 388,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-01-15T19:55:47Z"
               },
               "sub_items": []
             },
@@ -719,7 +1263,15 @@
               "description": "",
               "github": {
                 "owner": "sindresorhus",
-                "repo": "awesome-observables"
+                "repo": "awesome-observables",
+                "status": "ok",
+                "stars": 353,
+                "forks": 15,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2021-10-13T14:23:18Z"
               },
               "sub_items": []
             },
@@ -729,7 +1281,15 @@
               "description": "Task runner.",
               "github": {
                 "owner": "RyanZim",
-                "repo": "awesome-npm-scripts"
+                "repo": "awesome-npm-scripts",
+                "status": "ok",
+                "stars": 743,
+                "forks": 39,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-07-23T16:34:43Z"
               },
               "sub_items": []
             },
@@ -738,8 +1298,16 @@
               "url": "https://github.com/30-seconds/30-seconds-of-code#readme",
               "description": "Code snippets you can understand in 30 seconds.",
               "github": {
-                "owner": "30-seconds",
-                "repo": "30-seconds-of-code"
+                "owner": "Chalarangelo",
+                "repo": "30-seconds-of-code",
+                "status": "moved",
+                "stars": 129644,
+                "forks": 12507,
+                "contributors_count": null,
+                "license": "CC-BY-4.0",
+                "language": "JavaScript",
+                "archived": false,
+                "last_pushed_at": "2026-11-17T00:53:28Z"
               },
               "sub_items": []
             },
@@ -749,7 +1317,15 @@
               "description": "Like polyfills but without overriding native APIs.",
               "github": {
                 "owner": "Richienb",
-                "repo": "awesome-ponyfills"
+                "repo": "awesome-ponyfills",
+                "status": "ok",
+                "stars": 65,
+                "forks": 3,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2020-10-21T19:20:01Z"
               },
               "sub_items": []
             }
@@ -761,7 +1337,15 @@
           "description": "Apple's compiled programming language that is secure, modern, programmer-friendly, and fast.",
           "github": {
             "owner": "matteocrippa",
-            "repo": "awesome-swift"
+            "repo": "awesome-swift",
+            "status": "ok",
+            "stars": 26408,
+            "forks": 3160,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": "Ruby",
+            "archived": false,
+            "last_pushed_at": "2026-11-11T14:39:24Z"
           },
           "sub_items": [
             {
@@ -770,7 +1354,15 @@
               "description": "",
               "github": {
                 "owner": "hsavit1",
-                "repo": "Awesome-Swift-Education"
+                "repo": "Awesome-Swift-Education",
+                "status": "ok",
+                "stars": 5804,
+                "forks": 471,
+                "contributors_count": null,
+                "license": "MIT",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2018-07-01T21:46:06Z"
               },
               "sub_items": []
             },
@@ -780,7 +1372,15 @@
               "description": "",
               "github": {
                 "owner": "uraimo",
-                "repo": "Awesome-Swift-Playgrounds"
+                "repo": "Awesome-Swift-Playgrounds",
+                "status": "ok",
+                "stars": 4394,
+                "forks": 344,
+                "contributors_count": null,
+                "license": "NOASSERTION",
+                "language": "Swift",
+                "archived": false,
+                "last_pushed_at": "2026-04-02T08:35:32Z"
               },
               "sub_items": []
             }
@@ -792,7 +1392,15 @@
           "description": "General-purpose programming language designed for readability.",
           "github": {
             "owner": "vinta",
-            "repo": "awesome-python"
+            "repo": "awesome-python",
+            "status": "ok",
+            "stars": 338163,
+            "forks": 29165,
+            "contributors_count": null,
+            "license": "NOASSERTION",
+            "language": "Python",
+            "archived": false,
+            "last_pushed_at": "2026-11-28T23:04:26Z"
           },
           "sub_items": [
             {
@@ -801,7 +1409,15 @@
               "description": "Asynchronous I/O in Python 3.",
               "github": {
                 "owner": "timofurrer",
-                "repo": "awesome-asyncio"
+                "repo": "awesome-asyncio",
+                "status": "ok",
+                "stars": 5171,
+                "forks": 361,
+                "contributors_count": null,
+                "license": "NOASSERTION",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2025-12-01T14:19:00Z"
               },
               "sub_items": []
             },
@@ -811,7 +1427,15 @@
               "description": "Scientific research in audio/music.",
               "github": {
                 "owner": "faroit",
-                "repo": "awesome-python-scientific-audio"
+                "repo": "awesome-python-scientific-audio",
+                "status": "ok",
+                "stars": 1724,
+                "forks": 193,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-09-11T14:01:38Z"
               },
               "sub_items": []
             },
@@ -821,7 +1445,15 @@
               "description": "A version of Python for microcontrollers.",
               "github": {
                 "owner": "adafruit",
-                "repo": "awesome-circuitpython"
+                "repo": "awesome-circuitpython",
+                "status": "ok",
+                "stars": 749,
+                "forks": 76,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-11-13T15:58:10Z"
               },
               "sub_items": []
             },
@@ -831,7 +1463,15 @@
               "description": "Data analysis and machine learning.",
               "github": {
                 "owner": "krzjoa",
-                "repo": "awesome-python-data-science"
+                "repo": "awesome-python-data-science",
+                "status": "ok",
+                "stars": 3663,
+                "forks": 469,
+                "contributors_count": null,
+                "license": "CC-BY-4.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-04-13T07:15:05Z"
               },
               "sub_items": []
             },
@@ -841,7 +1481,15 @@
               "description": "Optional static typing for Python.",
               "github": {
                 "owner": "typeddjango",
-                "repo": "awesome-python-typing"
+                "repo": "awesome-python-typing",
+                "status": "ok",
+                "stars": 1993,
+                "forks": 81,
+                "contributors_count": null,
+                "license": "CC-BY-SA-4.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-11-27T09:29:02Z"
               },
               "sub_items": []
             },
@@ -851,7 +1499,15 @@
               "description": "A lean and efficient implementation of Python 3 for microcontrollers.",
               "github": {
                 "owner": "mcauser",
-                "repo": "awesome-micropython"
+                "repo": "awesome-micropython",
+                "status": "ok",
+                "stars": 1818,
+                "forks": 223,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": "HTML",
+                "archived": false,
+                "last_pushed_at": "2026-11-20T23:12:52Z"
               },
               "sub_items": []
             }
@@ -863,7 +1519,15 @@
           "description": "",
           "github": {
             "owner": "rust-unofficial",
-            "repo": "awesome-rust"
+            "repo": "awesome-rust",
+            "status": "ok",
+            "stars": 60945,
+            "forks": 3872,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": "Rust",
+            "archived": false,
+            "last_pushed_at": "2026-11-30T16:03:53Z"
           },
           "sub_items": [
             {
@@ -872,7 +1536,15 @@
               "description": "Parser generator.",
               "github": {
                 "owner": "pest-parser",
-                "repo": "awesome-pest"
+                "repo": "awesome-pest",
+                "status": "ok",
+                "stars": 158,
+                "forks": 14,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-08-08T11:20:07Z"
               },
               "sub_items": []
             }
@@ -884,7 +1556,15 @@
           "description": "",
           "github": {
             "owner": "krispo",
-            "repo": "awesome-haskell"
+            "repo": "awesome-haskell",
+            "status": "ok",
+            "stars": 3275,
+            "forks": 173,
+            "contributors_count": null,
+            "license": null,
+            "language": "Python",
+            "archived": false,
+            "last_pushed_at": "2026-08-03T08:39:39Z"
           },
           "sub_items": []
         },
@@ -894,7 +1574,15 @@
           "description": "",
           "github": {
             "owner": "passy",
-            "repo": "awesome-purescript"
+            "repo": "awesome-purescript",
+            "status": "ok",
+            "stars": 486,
+            "forks": 23,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2022-11-30T07:57:32Z"
           },
           "sub_items": []
         },
@@ -904,7 +1592,15 @@
           "description": "",
           "github": {
             "owner": "avelino",
-            "repo": "awesome-go"
+            "repo": "awesome-go",
+            "status": "ok",
+            "stars": 196902,
+            "forks": 13789,
+            "contributors_count": null,
+            "license": "MIT",
+            "language": "Go",
+            "archived": false,
+            "last_pushed_at": "2026-11-30T15:46:20Z"
           },
           "sub_items": []
         },
@@ -914,7 +1610,15 @@
           "description": "",
           "github": {
             "owner": "lauris",
-            "repo": "awesome-scala"
+            "repo": "awesome-scala",
+            "status": "ok",
+            "stars": 9269,
+            "forks": 1254,
+            "contributors_count": null,
+            "license": "Apache-2.0",
+            "language": "Python",
+            "archived": false,
+            "last_pushed_at": "2024-09-20T08:21:10Z"
           },
           "sub_items": [
             {
@@ -923,7 +1627,15 @@
               "description": "Optimizing ahead-of-time compiler for Scala based on LLVM.",
               "github": {
                 "owner": "tindzk",
-                "repo": "awesome-scala-native"
+                "repo": "awesome-scala-native",
+                "status": "ok",
+                "stars": 281,
+                "forks": 20,
+                "contributors_count": null,
+                "license": null,
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-09-26T19:31:12Z"
               },
               "sub_items": []
             }
@@ -935,7 +1647,15 @@
           "description": "",
           "github": {
             "owner": "markets",
-            "repo": "awesome-ruby"
+            "repo": "awesome-ruby",
+            "status": "ok",
+            "stars": 14192,
+            "forks": 1763,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-17T08:46:42Z"
           },
           "sub_items": []
         },
@@ -945,7 +1665,15 @@
           "description": "",
           "github": {
             "owner": "razum2um",
-            "repo": "awesome-clojure"
+            "repo": "awesome-clojure",
+            "status": "ok",
+            "stars": 2854,
+            "forks": 216,
+            "contributors_count": null,
+            "license": null,
+            "language": "Clojure",
+            "archived": false,
+            "last_pushed_at": "2026-11-27T09:13:01Z"
           },
           "sub_items": []
         },
@@ -955,7 +1683,15 @@
           "description": "",
           "github": {
             "owner": "hantuzun",
-            "repo": "awesome-clojurescript"
+            "repo": "awesome-clojurescript",
+            "status": "ok",
+            "stars": 1090,
+            "forks": 61,
+            "contributors_count": null,
+            "license": "CC0-1.0",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2024-03-10T22:26:15Z"
           },
           "sub_items": []
         },
@@ -965,7 +1701,15 @@
           "description": "",
           "github": {
             "owner": "h4cc",
-            "repo": "awesome-elixir"
+            "repo": "awesome-elixir",
+            "status": "ok",
+            "stars": 13163,
+            "forks": 1192,
+            "contributors_count": null,
+            "license": "MIT",
+            "language": "Elixir",
+            "archived": false,
+            "last_pushed_at": "2025-10-12T18:06:13Z"
           },
           "sub_items": []
         },
@@ -975,7 +1719,15 @@
           "description": "",
           "github": {
             "owner": "sporto",
-            "repo": "awesome-elm"
+            "repo": "awesome-elm",
+            "status": "ok",
+            "stars": 3697,
+            "forks": 219,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-07-21T04:46:24Z"
           },
           "sub_items": []
         },
@@ -985,7 +1737,15 @@
           "description": "",
           "github": {
             "owner": "drobakowski",
-            "repo": "awesome-erlang"
+            "repo": "awesome-erlang",
+            "status": "ok",
+            "stars": 1709,
+            "forks": 206,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2022-11-17T23:40:26Z"
           },
           "sub_items": []
         },
@@ -995,7 +1755,15 @@
           "description": "High-level dynamic programming language designed to address the needs of high-performance numerical analysis and computational science.",
           "github": {
             "owner": "svaksha",
-            "repo": "Julia.jl"
+            "repo": "Julia.jl",
+            "status": "ok",
+            "stars": 1520,
+            "forks": 207,
+            "contributors_count": null,
+            "license": "NOASSERTION",
+            "language": "Julia",
+            "archived": false,
+            "last_pushed_at": "2023-12-07T19:45:52Z"
           },
           "sub_items": []
         },
@@ -1005,7 +1773,15 @@
           "description": "",
           "github": {
             "owner": "LewisJEllis",
-            "repo": "awesome-lua"
+            "repo": "awesome-lua",
+            "status": "ok",
+            "stars": 4598,
+            "forks": 349,
+            "contributors_count": null,
+            "license": null,
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2024-08-11T17:32:00Z"
           },
           "sub_items": []
         },
@@ -1015,7 +1791,15 @@
           "description": "General-purpose language with a bias toward system programming and embedded, resource-constrained software.",
           "github": {
             "owner": "fffaraz",
-            "repo": "awesome-cpp"
+            "repo": "awesome-cpp",
+            "status": "ok",
+            "stars": 74705,
+            "forks": 8365,
+            "contributors_count": null,
+            "license": "MIT",
+            "language": null,
+            "archived": false,
+            "last_pushed_at": "2026-11-30T06:36:17Z"
           },
           "sub_items": []
         },
@@ -1025,7 +1809,15 @@
           "description": "Functional programming language and environment for statistical computing and graphics.",
           "github": {
             "owner": "qinwf",
-            "repo": "awesome-R"
+            "repo": "awesome-R",
+            "status": "ok",
+            "stars": 6547,
+            "forks": 1509,
+            "contributors_count": null,
+            "license": null,
+            "language": "R",
+            "archived": false,
+            "last_pushed_at": "2025-09-18T16:46:19Z"
           },
           "sub_items": [
             {
@@ -1034,7 +1826,15 @@
               "description": "",
               "github": {
                 "owner": "iamericfletcher",
-                "repo": "awesome-r-learning-resources"
+                "repo": "awesome-r-learning-resources",
+                "status": "ok",
+                "stars": 669,
+                "forks": 106,
+                "contributors_count": null,
+                "license": "CC0-1.0",
+                "language": null,
+                "archived": false,
+                "last_pushed_at": "2026-11-18T17:49:51Z"
               },
               "sub_items": []
             }

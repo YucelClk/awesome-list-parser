@@ -2,4 +2,5 @@ mistune>=3.0
 beautifulsoup4>=4.12
 requests>=2.31
 python-dotenv>=1.0
+tqdm>=4.66
 pytest>=8.0

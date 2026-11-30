@@ -10,6 +10,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 import requests
+from tqdm import tqdm
 
 try:
     from dotenv import dotenv_values
@@ -23,6 +24,8 @@ DEFAULT_CACHE_PATH = Path(".cache/github_cache.json")
 DEFAULT_CACHE_TTL = 86400
 PLACEHOLDER_TOKEN = "your_token_here"
 CACHEABLE_STATUSES = {"ok", "not_found", "moved"}
+# Fixed bar width keeps both the bar and stats stationary when postfix length changes.
+PROGRESS_BAR_FORMAT = "{l_bar}{bar:30}{r_bar}"
 
 
 def _read_dotenv_token(env_path: Path = Path(".env")) -> str:
@@ -345,10 +348,22 @@ class GitHubEnricherMixin:
         data: dict[str, Any],
         limit: int | None = None,
         include_contributors: bool | None = None,
+        show_progress: bool = False,
+        progress_desc: str = "Enriching repos",
     ) -> dict[str, Any]:
         """Enrich items with GitHub metadata in place, optionally capping at limit repos."""
         self._init_enricher()
         enriched_count = 0
+        total_repos = _count_github_repos(data.get("sections") or [])
+        target_total = min(total_repos, limit) if limit is not None else total_repos
+        pbar = tqdm(
+            total=target_total,
+            desc=progress_desc,
+            unit="repo",
+            bar_format=PROGRESS_BAR_FORMAT,
+            disable=not show_progress or target_total == 0,
+            leave=False,
+        )
 
         def walk_items(items: list[dict[str, Any]]) -> None:
             nonlocal enriched_count
@@ -356,12 +371,14 @@ class GitHubEnricherMixin:
                 gh = item.get("github")
                 if gh and gh.get("owner") and gh.get("repo"):
                     if limit is None or enriched_count < limit:
+                        pbar.set_postfix_str(f"{gh['owner']}/{gh['repo']}", refresh=False)
                         item["github"] = self.fetch_repo_metadata(
                             gh["owner"],
                             gh["repo"],
                             include_contributors=include_contributors,
                         )
                         enriched_count += 1
+                        pbar.update(1)
                 walk_items(item.get("sub_items") or [])
 
         def walk_sections(sections: list[dict[str, Any]]) -> None:
@@ -372,6 +389,7 @@ class GitHubEnricherMixin:
         try:
             walk_sections(data.get("sections") or [])
         finally:
+            pbar.close()
             self._save_cache()
 
         return data
@@ -385,6 +403,8 @@ def enrich_awesome_data(
     cache_path: Path | str | None = DEFAULT_CACHE_PATH,
     cache_ttl: int = DEFAULT_CACHE_TTL,
     github_token: str | None = None,
+    show_progress: bool = False,
+    progress_desc: str = "Enriching repos",
 ) -> dict[str, Any]:
     with GitHubEnricherMixin(
         github_token=github_token,
@@ -392,7 +412,31 @@ def enrich_awesome_data(
         cache_ttl=cache_ttl,
         include_contributors=include_contributors,
     ) as enricher:
-        return enricher.enrich_awesome_data(data, limit=limit, include_contributors=include_contributors)
+        return enricher.enrich_awesome_data(
+            data,
+            limit=limit,
+            include_contributors=include_contributors,
+            show_progress=show_progress,
+            progress_desc=progress_desc,
+        )
+
+
+def _count_github_repos(sections: list[dict[str, Any]]) -> int:
+    total = 0
+
+    def walk_items(items: list[dict[str, Any]]) -> None:
+        nonlocal total
+        for item in items:
+            gh = item.get("github")
+            if isinstance(gh, dict) and gh.get("owner") and gh.get("repo"):
+                total += 1
+            walk_items(item.get("sub_items") or [])
+
+    for sec in sections:
+        walk_items(sec.get("items") or [])
+        total += _count_github_repos(sec.get("subsections") or [])
+
+    return total
 
 
 def _count_github_statuses(sections: list[dict[str, Any]]) -> dict[str, int]:
@@ -464,6 +508,11 @@ def _build_cli_parser() -> argparse.ArgumentParser:
         default=DEFAULT_CACHE_TTL,
         help=f"Cache TTL in seconds (default: {DEFAULT_CACHE_TTL}).",
     )
+    parser.add_argument(
+        "--no-progress",
+        action="store_true",
+        help="Disable progress bars.",
+    )
     return parser
 
 
@@ -480,36 +529,55 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No JSON files found at {input_path}", file=sys.stderr)
         return 1
 
-    with GitHubEnricherMixin(
-        cache_path=args.cache_file,
-        cache_ttl=args.cache_ttl,
-        include_contributors=not args.no_contributors,
-    ) as enricher:
-        for src in files:
-            try:
-                data = json.loads(src.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError) as exc:
-                print(f"Error reading {src}: {exc}", file=sys.stderr)
-                return 1
+    show_progress = not args.no_progress
+    file_bar = tqdm(
+        files,
+        desc="Files",
+        unit="file",
+        bar_format=PROGRESS_BAR_FORMAT,
+        disable=not show_progress or len(files) <= 1,
+        leave=False,
+    )
 
-            enricher.enrich_awesome_data(data, limit=args.limit)
+    try:
+        with GitHubEnricherMixin(
+            cache_path=args.cache_file,
+            cache_ttl=args.cache_ttl,
+            include_contributors=not args.no_contributors,
+        ) as enricher:
+            for src in file_bar:
+                file_bar.set_postfix_str(src.name, refresh=False)
+                try:
+                    data = json.loads(src.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as exc:
+                    print(f"Error reading {src}: {exc}", file=sys.stderr)
+                    return 1
 
-            if args.output is None:
-                dst = src
-            elif args.output.suffix.lower() == ".json" and len(files) == 1:
-                dst = args.output
-            else:
-                args.output.mkdir(parents=True, exist_ok=True)
-                dst = args.output / src.name
+                enricher.enrich_awesome_data(
+                    data,
+                    limit=args.limit,
+                    show_progress=show_progress,
+                    progress_desc=f"Enriching {src.name}",
+                )
 
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                if args.output is None:
+                    dst = src
+                elif args.output.suffix.lower() == ".json" and len(files) == 1:
+                    dst = args.output
+                else:
+                    args.output.mkdir(parents=True, exist_ok=True)
+                    dst = args.output / src.name
 
-            stats = _count_github_statuses(data.get("sections", []))
-            print(
-                f"{src.name} -> {dst} | enriched={stats['enriched']}/{stats['total_github']} "
-                f"(ok={stats['ok']}, not_found={stats['not_found']}, moved={stats['moved']}, err={stats['other_err']})"
-            )
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+                stats = _count_github_statuses(data.get("sections", []))
+                tqdm.write(
+                    f"{src.name} -> {dst} | enriched={stats['enriched']}/{stats['total_github']} "
+                    f"(ok={stats['ok']}, not_found={stats['not_found']}, moved={stats['moved']}, err={stats['other_err']})"
+                )
+    finally:
+        file_bar.close()
 
     return 0
 

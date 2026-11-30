@@ -979,7 +979,7 @@
         {
           "name": "Bookmarks and Link Sharing",
           "level": 3,
-          "description": "Software which allows users to add, annotate, edit, and share bookmarks) of web documents. Related: Personal Dashboards",
+          "description": "Software which allows users to add, annotate, edit, and share bookmarks of web documents. Related: Personal Dashboards",
           "items": [
             {
               "name": "Betula",
@@ -10646,7 +10646,7 @@
         {
           "name": "Search Engines",
           "level": 3,
-          "description": "A search engine) is an information retrieval system designed to help find information stored on a computer system. This includes Web search engines.",
+          "description": "A search engine is an information retrieval system designed to help find information stored on a computer system. This includes Web search engines.",
           "items": [
             {
               "name": "Aleph",

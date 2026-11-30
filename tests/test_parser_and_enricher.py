@@ -6,7 +6,7 @@ import pytest
 import requests
 
 from awesome_list_parser import AwesomeParserMixin, main as parser_main, parse_awesome_markdown
-from github_enricher import GitHubEnricherMixin, main as enricher_main
+from github_enricher import GitHubEnricherMixin, PROGRESS_BAR_FORMAT, enrich_awesome_data, main as enricher_main
 
 
 def _mock_response(status_code=200, json_data=None, headers=None, text="", history=None):
@@ -282,4 +282,159 @@ def test_redirected_repo_marks_moved_with_metadata_and_atomic_cache(tmp_path):
 
 def test_parser_cli_main_returns_zero():
     assert parser_main(["--sample", "vinta"]) == 0
+
+
+def test_progress_bar_options_and_no_progress_flags(tmp_path):
+    data = {
+        "title": "Progress Test",
+        "description": "",
+        "sections": [
+            {
+                "name": "S",
+                "level": 2,
+                "description": "",
+                "items": [
+                    {
+                        "name": "One",
+                        "url": "https://github.com/org/one",
+                        "description": "",
+                        "github": {"owner": "org", "repo": "one"},
+                        "sub_items": [
+                            {
+                                "name": "Two",
+                                "url": "https://github.com/org/two",
+                                "description": "",
+                                "github": {"owner": "org", "repo": "two"},
+                                "sub_items": [],
+                            }
+                        ],
+                    }
+                ],
+                "subsections": [],
+            }
+        ],
+    }
+
+    with GitHubEnricherMixin(github_token="tok", cache_path=None, include_contributors=False) as enricher:
+        enricher._session.get = MagicMock(
+            return_value=_mock_response(
+                200,
+                {
+                    "owner": {"login": "org"},
+                    "name": "one",
+                    "stargazers_count": 5,
+                    "forks_count": 1,
+                    "license": {"spdx_id": "MIT"},
+                    "language": "Python",
+                    "archived": False,
+                    "pushed_at": "2026-01-01T00:00:00Z",
+                },
+            )
+        )
+        enricher.enrich_awesome_data(data, limit=1, show_progress=True, progress_desc="Enriching test")
+
+    assert data["sections"][0]["items"][0]["github"]["status"] == "ok"
+    assert "status" not in data["sections"][0]["items"][0]["sub_items"][0]["github"]
+
+    input_json = tmp_path / "list.json"
+    input_json.write_text(
+        json.dumps(
+            {
+                "title": "Empty",
+                "description": "",
+                "sections": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert enricher_main(["-i", str(input_json), "--no-progress"]) == 0
+    assert parser_main(["--sample", "vinta", "--no-progress"]) == 0
+
+
+def test_module_enrich_awesome_data_accepts_show_progress():
+    data = {"title": "Empty", "description": "", "sections": []}
+    result = enrich_awesome_data(data, cache_path=None, github_token="tok", show_progress=True)
+    assert result is data
+
+
+def test_progress_bar_fixed_width_bar_format(monkeypatch):
+    from tqdm import tqdm
+
+    created_bars = []
+    real_tqdm = tqdm
+
+    def tracking_tqdm(*args, **kwargs):
+        kwargs["mininterval"] = 0
+        bar = real_tqdm(*args, **kwargs)
+        created_bars.append(bar)
+        return bar
+
+    monkeypatch.setattr("github_enricher.tqdm", tracking_tqdm)
+
+    data = {
+        "title": "Bar Format Test",
+        "description": "",
+        "sections": [
+            {
+                "name": "S",
+                "level": 2,
+                "description": "",
+                "items": [
+                    {
+                        "name": "One",
+                        "url": "https://github.com/Fr0sT-Brutal/awesome-pascal",
+                        "description": "",
+                        "github": {"owner": "Fr0sT-Brutal", "repo": "awesome-pascal"},
+                        "sub_items": [],
+                    }
+                ],
+                "subsections": [],
+            }
+        ],
+    }
+
+    with GitHubEnricherMixin(github_token="tok", cache_path=None, include_contributors=False) as enricher:
+        enricher._session.get = MagicMock(
+            return_value=_mock_response(
+                200,
+                {
+                    "owner": {"login": "Fr0sT-Brutal"},
+                    "name": "awesome-pascal",
+                    "stargazers_count": 5,
+                    "forks_count": 1,
+                    "license": {"spdx_id": "MIT"},
+                    "language": "Pascal",
+                    "archived": False,
+                    "pushed_at": "2026-01-01T00:00:00Z",
+                },
+            )
+        )
+        enricher.enrich_awesome_data(data, show_progress=True, progress_desc="Enriching test")
+
+    assert len(created_bars) == 1
+    assert created_bars[0].bar_format == PROGRESS_BAR_FORMAT
+    assert created_bars[0].postfix == "Fr0sT-Brutal/awesome-pascal"
+
+    short_rendered = real_tqdm.format_meter(
+        n=130,
+        total=500,
+        elapsed=47.0,
+        ncols=120,
+        prefix="Enriching",
+        unit="repo",
+        bar_format=PROGRESS_BAR_FORMAT,
+        postfix="a/b",
+    )
+    long_rendered = real_tqdm.format_meter(
+        n=130,
+        total=500,
+        elapsed=47.0,
+        ncols=120,
+        prefix="Enriching",
+        unit="repo",
+        bar_format=PROGRESS_BAR_FORMAT,
+        postfix="Fr0sT-Brutal/awesome-pascal-very-long-repo-name",
+    )
+    assert short_rendered.index("| 130/500") == long_rendered.index("| 130/500")
+    assert "| 130/500 [" in long_rendered
 
