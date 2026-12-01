@@ -1,6 +1,7 @@
 {
   "title": "Awesome Python",
   "description": "An opinionated guide to the best Python frameworks, libraries, and tools.",
+  "source_url": "https://github.com/vinta/awesome-python",
   "sections": [
     {
       "name": "Sponsors",

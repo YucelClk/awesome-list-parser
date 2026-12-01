@@ -1,6 +1,7 @@
 {
   "title": "Awesome Go",
   "description": "A curated list of awesome Go frameworks, libraries, and software. Inspired by awesome-python.",
+  "source_url": "https://github.com/avelino/awesome-go",
   "sections": [
     {
       "name": "Actor Model",

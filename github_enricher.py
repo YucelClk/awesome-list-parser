@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 GITHUB_API_BASE = "https://api.github.com"
 DEFAULT_CACHE_PATH = Path(".cache/github_cache.json")
 DEFAULT_CACHE_TTL = 86400
+DEFAULT_MAX_CONTRIBUTORS = 100
 PLACEHOLDER_TOKEN = "your_token_here"
 CACHEABLE_STATUSES = {"ok", "not_found", "moved"}
 # Fixed bar width keeps both the bar and stats stationary when postfix length changes.
@@ -51,6 +52,7 @@ def _empty_metadata(owner: str, repo: str, status: str) -> dict[str, Any]:
         "stars": None,
         "forks": None,
         "contributors_count": None,
+        "contributors": [] if status == "not_found" else None,
         "license": None,
         "language": None,
         "archived": None,
@@ -69,19 +71,31 @@ def _is_rate_limited_response(resp: requests.Response) -> bool:
     return False
 
 
-def _parse_last_page_from_link(link_header: str) -> int | None:
+def _parse_last_page_info(link_header: str) -> tuple[int | None, int | None]:
     # GitHub returns <url>; rel="last" when total items > per_page.
     match = re.search(r'<([^>]+)>;\s*rel="last"', link_header)
     if not match:
-        return None
+        return None, None
     query = parse_qs(urlparse(match.group(1)).query)
     pages = query.get("page")
     if not pages:
-        return None
+        return None, None
     try:
-        return int(pages[0])
+        last_page = int(pages[0])
     except ValueError:
-        return None
+        return None, None
+    per_page = None
+    per_pages = query.get("per_page")
+    if per_pages:
+        try:
+            per_page = int(per_pages[0])
+        except ValueError:
+            per_page = None
+    return last_page, per_page
+
+
+def _parse_last_page_from_link(link_header: str) -> int | None:
+    return _parse_last_page_info(link_header)[0]
 
 
 class GitHubEnricherMixin:
@@ -91,6 +105,7 @@ class GitHubEnricherMixin:
     cache_path: Path | str | None = DEFAULT_CACHE_PATH
     cache_ttl: int = DEFAULT_CACHE_TTL
     include_contributors: bool = True
+    max_contributors: int = DEFAULT_MAX_CONTRIBUTORS
     request_timeout: float = 10.0
     _enricher_ready: bool = False
 
@@ -100,6 +115,7 @@ class GitHubEnricherMixin:
         cache_path: Path | str | None = DEFAULT_CACHE_PATH,
         cache_ttl: int = DEFAULT_CACHE_TTL,
         include_contributors: bool = True,
+        max_contributors: int = DEFAULT_MAX_CONTRIBUTORS,
         request_timeout: float = 10.0,
         **kwargs: Any,
     ) -> None:
@@ -108,6 +124,7 @@ class GitHubEnricherMixin:
         self.cache_path = Path(cache_path) if cache_path is not None else None
         self.cache_ttl = cache_ttl
         self.include_contributors = include_contributors
+        self.max_contributors = max_contributors
         self.request_timeout = request_timeout
         self._enricher_ready = False
         self._init_enricher()
@@ -217,72 +234,121 @@ class GitHubEnricherMixin:
         if self._fetches_since_save >= 25:
             self._save_cache()
 
-    def fetch_contributors_count(self, owner: str, repo: str) -> int | None:
+    def _fetch_contributors_page(self, owner: str, repo: str) -> tuple[int | None, list[dict[str, Any]]]:
         self._init_enricher()
         if self._rate_limited:
-            return None
+            return None, []
 
         url = f"{GITHUB_API_BASE}/repos/{owner}/{repo}/contributors"
-        # GitHub omits total contributor count on /repos; requesting 1 item per page lets us read
-        # the total from the Link header's rel="last" page number in a single call.
+        # per_page=100 gets top 100 contributors and lets us estimate total count from Link rel="last" in one call.
         try:
             resp = self._session.get(
                 url,
-                params={"per_page": 1, "anon": "true"},
+                params={"per_page": 100},
                 timeout=self.request_timeout,
             )
         except requests.Timeout:
             logger.warning("Contributors request timed out for %s/%s", owner, repo)
-            return None
+            return None, []
         except requests.RequestException as exc:
             logger.warning("Contributors request failed for %s/%s: %s", owner, repo, exc)
-            return None
+            return None, []
 
         if resp.status_code == 204:
-            return 0
+            return 0, []
 
         if _is_rate_limited_response(resp):
             self._rate_limited = True
             logger.warning("Rate limited while fetching contributors for %s/%s", owner, repo)
-            return None
+            return None, []
 
         # GitHub returns 403 for huge repos whose contributor list is too big to compute via REST.
         if resp.status_code != 200:
-            return None
-
-        last_page = _parse_last_page_from_link(resp.headers.get("Link", ""))
-        if last_page is not None:
-            return last_page
+            return None, []
 
         try:
             payload = resp.json()
         except (json.JSONDecodeError, ValueError):
-            return None
-        return len(payload) if isinstance(payload, list) else None
+            return None, []
+        if not isinstance(payload, list):
+            return None, []
+
+        contributors: list[dict[str, Any]] = []
+        for entry in payload:
+            if not isinstance(entry, dict):
+                continue
+            login = entry.get("login")
+            if not login:
+                continue
+            contributors.append(
+                {
+                    "username": login,
+                    "url": entry.get("html_url") or f"https://github.com/{login}",
+                    "contributions": entry.get("contributions", 0),
+                }
+            )
+
+        last_page, link_per_page = _parse_last_page_info(resp.headers.get("Link", ""))
+        if last_page is not None:
+            contributors_count = last_page * (link_per_page or 100)
+        else:
+            contributors_count = len(payload)
+
+        return contributors_count, contributors
+
+    def fetch_contributors(
+        self,
+        owner: str,
+        repo: str,
+        max_contributors: int | None = None,
+    ) -> tuple[int | None, list[dict[str, Any]]]:
+        count, contributors = self._fetch_contributors_page(owner, repo)
+        cap = max(self.max_contributors if max_contributors is None else max_contributors, 0)
+        return count, contributors[:cap]
+
+    def fetch_contributors_count(self, owner: str, repo: str) -> int | None:
+        return self._fetch_contributors_page(owner, repo)[0]
 
     def fetch_repo_metadata(
         self,
         owner: str,
         repo: str,
         include_contributors: bool | None = None,
+        max_contributors: int | None = None,
     ) -> dict[str, Any]:
         self._init_enricher()
         want_contributors = self.include_contributors if include_contributors is None else include_contributors
+        cap = max(self.max_contributors if max_contributors is None else max_contributors, 0)
 
         cached = self._get_cached_entry(owner, repo)
         if cached is not None:
             data = dict(cached["data"])
-            # Upgrade an existing cache entry if the caller now wants contributors_count too.
+            has_contributors = isinstance(data.get("contributors"), list)
+            # Legacy cache entries predating `contributors` are treated as stale when contributors are requested.
             if (
                 want_contributors
                 and data.get("status") in ("ok", "moved")
-                and not cached.get("include_contributors", False)
-                and not self._rate_limited
+                and (not cached.get("include_contributors", False) or not has_contributors)
             ):
-                canon_owner = data.get("owner") or owner
-                canon_repo = data.get("repo") or repo
-                data["contributors_count"] = self.fetch_contributors_count(canon_owner, canon_repo)
-                self._store_cache_entry(owner, repo, data, include_contributors=True)
+                if not self._rate_limited:
+                    canon_owner = data.get("owner") or owner
+                    canon_repo = data.get("repo") or repo
+                    count, contribs = self._fetch_contributors_page(canon_owner, canon_repo)
+                    data["contributors_count"] = count
+                    data["contributors"] = contribs
+                    if not self._rate_limited:
+                        self._store_cache_entry(owner, repo, dict(data), include_contributors=True)
+                else:
+                    data["contributors"] = []
+
+            if not want_contributors:
+                data["contributors"] = []
+            elif isinstance(data.get("contributors"), list):
+                data["contributors"] = list(data["contributors"][:cap])
+            elif data.get("status") == "not_found":
+                data["contributors"] = []
+            else:
+                data.setdefault("contributors", None)
             return data
 
         if self._rate_limited:
@@ -326,7 +392,12 @@ class GitHubEnricherMixin:
             repo.lower(),
         )
         license_info = payload.get("license") or {}
-        contributors_count = self.fetch_contributors_count(canon_owner, canon_repo) if want_contributors else None
+        if want_contributors:
+            contributors_count, contributors = self._fetch_contributors_page(canon_owner, canon_repo)
+            fetched_contributors_ok = not self._rate_limited
+        else:
+            contributors_count, contributors = None, []
+            fetched_contributors_ok = False
 
         metadata = {
             "owner": canon_owner,
@@ -335,19 +406,23 @@ class GitHubEnricherMixin:
             "stars": payload.get("stargazers_count"),
             "forks": payload.get("forks_count"),
             "contributors_count": contributors_count,
+            "contributors": contributors,
             "license": license_info.get("spdx_id"),
             "language": payload.get("language"),
             "archived": payload.get("archived"),
             "last_pushed_at": payload.get("pushed_at"),
         }
-        self._store_cache_entry(owner, repo, metadata, include_contributors=want_contributors)
-        return metadata
+        self._store_cache_entry(owner, repo, metadata, include_contributors=fetched_contributors_ok)
+        result = dict(metadata)
+        result["contributors"] = list(contributors[:cap])
+        return result
 
     def enrich_awesome_data(
         self,
         data: dict[str, Any],
         limit: int | None = None,
         include_contributors: bool | None = None,
+        max_contributors: int | None = None,
         show_progress: bool = False,
         progress_desc: str = "Enriching repos",
     ) -> dict[str, Any]:
@@ -376,6 +451,7 @@ class GitHubEnricherMixin:
                             gh["owner"],
                             gh["repo"],
                             include_contributors=include_contributors,
+                            max_contributors=max_contributors,
                         )
                         enriched_count += 1
                         pbar.update(1)
@@ -400,6 +476,7 @@ def enrich_awesome_data(
     *,
     limit: int | None = None,
     include_contributors: bool = True,
+    max_contributors: int = DEFAULT_MAX_CONTRIBUTORS,
     cache_path: Path | str | None = DEFAULT_CACHE_PATH,
     cache_ttl: int = DEFAULT_CACHE_TTL,
     github_token: str | None = None,
@@ -411,11 +488,13 @@ def enrich_awesome_data(
         cache_path=cache_path,
         cache_ttl=cache_ttl,
         include_contributors=include_contributors,
+        max_contributors=max_contributors,
     ) as enricher:
         return enricher.enrich_awesome_data(
             data,
             limit=limit,
             include_contributors=include_contributors,
+            max_contributors=max_contributors,
             show_progress=show_progress,
             progress_desc=progress_desc,
         )
@@ -494,7 +573,13 @@ def _build_cli_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--no-contributors",
         action="store_true",
-        help="Skip fetching contributors_count to halve API calls.",
+        help="Skip fetching contributors to halve API calls.",
+    )
+    parser.add_argument(
+        "--max-contributors",
+        type=int,
+        default=DEFAULT_MAX_CONTRIBUTORS,
+        help=f"Maximum contributors to include per repo (default: {DEFAULT_MAX_CONTRIBUTORS}).",
     )
     parser.add_argument(
         "--cache-file",
@@ -544,6 +629,7 @@ def main(argv: list[str] | None = None) -> int:
             cache_path=args.cache_file,
             cache_ttl=args.cache_ttl,
             include_contributors=not args.no_contributors,
+            max_contributors=args.max_contributors,
         ) as enricher:
             for src in file_bar:
                 file_bar.set_postfix_str(src.name, refresh=False)
